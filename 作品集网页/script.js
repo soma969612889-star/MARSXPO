@@ -943,6 +943,24 @@ const rawWorks = [
   },
 
   {
+    id: "model-portrait-bust-views",
+    title: "人物半身像 · 三视图",
+    category: "建模",
+    src: "../作品选集/建模/人物半身像-三视图.png",
+    mediaFit: "contain",
+    note: "人物半身雕塑的正面、侧面与背面展示",
+    tags: ["人物", "雕塑", "建模", "三视图"]
+  },
+  {
+    id: "model-portrait-bust-finished",
+    title: "人物半身像 · 实物展示",
+    category: "建模",
+    src: "../作品选集/建模/人物半身像-实物展示.jpg",
+    mediaFit: "contain",
+    note: "人物雕塑成品与玻璃罩陈列实拍",
+    tags: ["人物", "雕塑", "建模", "实物"]
+  },
+  {
     id: "model-blindbox-01",
     title: "角色概念 01",
     category: "建模",
@@ -1581,6 +1599,14 @@ const workCopy = {
       title: "Presentation Screenshot",
       note: "Process screenshot from a project."
     },
+    "model-portrait-bust-views": {
+      title: "Portrait Bust: Three Views",
+      note: "Front, side and back views of a portrait bust."
+    },
+    "model-portrait-bust-finished": {
+      title: "Portrait Bust: Finished Piece",
+      note: "The finished portrait sculpture displayed under a glass dome."
+    },
     "model-sculpture-02": {
       title: "Sculpture 02",
       note: "Sculpture project image."
@@ -1994,6 +2020,7 @@ function createMediaShell(item) {
   image.decoding = "async";
   image.src = assetUrl(item.src);
   image.alt = getWorkCopy(item).title;
+  if (item.mediaFit) image.style.objectFit = item.mediaFit;
   image.addEventListener("error", () => {
     image.remove();
     const placeholder = document.createElement("span");
